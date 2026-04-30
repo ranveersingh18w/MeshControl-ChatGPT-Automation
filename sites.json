@@ -1,0 +1,29 @@
+{
+    "chatgpt": {
+        "url": "https://chatgpt.com/?temporary-chat=true",
+        "input_selector": ".ProseMirror, p[data-placeholder], #prompt-textarea",
+        "send_button_selector": "[data-testid=\"send-button\"]",
+        "assistant_message_selector": "div[data-message-author-role=\"assistant\"]",
+        "streaming_selector": ".result-streaming, .streaming-animation",
+        "stop_button_selector": "[data-testid=\"stop-button\"]",
+        "markdown_selector": ".markdown"
+    },
+    "gemini": {
+        "url": "https://gemini.google.com/app",
+        "input_selector": ".ql-editor, [contenteditable=\"true\"]",
+        "send_button_selector": "button[aria-label=\"Send message\"]",
+        "assistant_message_selector": "message-content[role=\"presentation\"]",
+        "streaming_selector": ".loading, .generating",
+        "stop_button_selector": "button[aria-label=\"Stop\"]",
+        "markdown_selector": ".message-content"
+    },
+    "claude": {
+        "url": "https://claude.ai/chats",
+        "input_selector": "div[contenteditable=\"true\"]",
+        "send_button_selector": "button[aria-label=\"Send Message\"]",
+        "assistant_message_selector": ".font-claude-message",
+        "streaming_selector": ".is-streaming",
+        "stop_button_selector": "button[aria-label=\"Stop\"]",
+        "markdown_selector": ".grid-cols-1"
+    }
+}

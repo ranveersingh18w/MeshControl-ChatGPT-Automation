@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeshControl — API Playground</title>
+  <meta name="description"
+    content="MeshControl ChatGPT Automation — Live playground to send prompts and inspect responses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+        </div>
+        <span class="logo-text">MeshControl</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="btn btn-ghost new-chat-btn" onclick="startNewChat()"
+        style="width: 100%; justify-content: flex-start; margin-bottom: 12px; background: var(--bg-elevated);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        <span>New Chat</span>
+      </button>
+      <div class="nav-section-label">Chat History</div>
+      <div id="historyList" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:2px;">
+        <!-- History items will be injected here -->
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-panel" id="userPanel"
+        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 10px; background: var(--bg-base); border-radius: var(--radius); gap: 10px; cursor: pointer;"
+        onclick="logout()">
+        <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
+          <div class="avatar avatar-user" style="width: 28px; height: 28px; font-size: 10px;">U</div>
+          <span id="displayUsername"
+            style="font-weight: 600; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">Guest</span>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+      </div>
+
+      <div class="status-panel">
+        <div class="status-label">Server Status</div>
+        <div class="status-row">
+          <span class="status-dot checking" id="statusDot"></span>
+          <span class="status-text" id="statusText">Checking…</span>
+        </div>
+        <div class="status-row" style="margin-top:4px">
+          <span class="status-dot checking" id="browserDot"></span>
+          <span class="status-text" id="browserText">Browser…</span>
+        </div>
+        <div class="status-url">0.0.0.0:8000</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ─────────────────────────────────────────────── -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <div class="topbar-title">
+          <h1>API Playground</h1>
+          <span class="topbar-badge">Live</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost" id="clearBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 .49-3.92" />
+          </svg>
+          Clear
+        </button>
+        <a href="/api-guide.html" class="btn btn-primary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Docs
+        </a>
+      </div>
+    </header>
+
+    <div class="chat-area" id="chatArea">
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-card" id="welcomeCard">
+          <div class="welcome-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+          <h2>MeshControl Playground</h2>
+          <p>Send prompts directly to ChatGPT via the Camoufox browser automation pipeline. Responses are real — sourced
+            from a live ChatGPT session.</p>
+          <div class="welcome-pills">
+            <span class="pill" onclick="quickPrompt('Explain REST APIs in 3 sentences.')">⚡ REST APIs</span>
+            <span class="pill" onclick="quickPrompt('Write a Python hello world.')">🐍 Python code</span>
+            <span class="pill" onclick="quickPrompt('Tell me a short programming joke.')">😄 Joke</span>
+            <span class="pill" onclick="quickPrompt('What is the weather like on Mars?')">🚀 Fun fact</span>
+          </div>
+          <div class="welcome-prereq">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            Server must be running: <code>python server.py</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <div class="input-wrapper" id="inputWrapper">
+        <textarea id="promptInput" class="prompt-input" placeholder="Ask ChatGPT anything…" rows="1" maxlength="4000"
+          oninput="onInputChange()" onkeydown="handleKey(event)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span class="input-hint">
+          <kbd>Enter</kbd> send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> new line
+        </span>
+        <span class="char-count" id="charCount">0 / 4000</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ─── AUTH OVERLAY ────────────────────────────────────── -->
+  <div class="auth-overlay active" id="authOverlay">
+    <div class="auth-card">
+      <div class="logo" style="justify-content: center; margin-bottom: 24px;">
+        <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg></div>
+        <span class="logo-text" style="font-size: 20px;">MeshControl</span>
+      </div>
+
+      <div class="auth-tabs" style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <button class="btn btn-ghost active" style="flex: 1; justify-content: center;" id="tabLogin"
+          onclick="switchAuthTab('login')">Log In</button>
+        <button class="btn btn-ghost" style="flex: 1; justify-content: center;" id="tabSignup"
+          onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <div class="input-group" style="margin-bottom: 16px;">
+          <label
+            style="display: block; font-size: 12px; margin-bottom: 8px; color: var(--text-secondary);">Username</label>
+          <input type="text" id="authUsername" class="auth-input" required autocomplete="off"
+            placeholder="Enter your username" />
+        </div>
+        <div class="input-group" style="margin-bottom: 24px;">
+          <label
+            style="display: block; font-size: 12px; margin-bottom: 8px; color: var(--text-secondary);">Password</label>
+          <input type="password" id="authPassword" class="auth-input" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;"
+          id="authSubmitBtn">Log In</button>
+        <div id="authError" style="color: var(--red); font-size: 12px; margin-top: 12px; text-align: center;"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

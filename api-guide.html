@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeshControl — API Guide</title>
+  <meta name="description" content="Complete API reference for the MeshControl ChatGPT Automation REST API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span class="logo-text">MeshControl</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">App</div>
+    <a href="/" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Playground</span>
+    </a>
+    <a href="/api-guide.html" class="nav-item active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>API Guide</span>
+    </a>
+    <a href="/camoufox-app.html" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      <span>Camoufox Control</span>
+    </a>
+    <div class="nav-section-label" style="margin-top:16px">Jump To</div>
+    <a href="#overview"   class="nav-item nav-sub"><span>Overview</span></a>
+    <a href="#auth"       class="nav-item nav-sub"><span>Authentication</span></a>
+    <a href="#endpoints"  class="nav-item nav-sub"><span>Endpoints</span></a>
+    <a href="#examples"   class="nav-item nav-sub"><span>Code Examples</span></a>
+    <a href="#errors"     class="nav-item nav-sub"><span>Error Codes</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="status-panel">
+      <div class="status-label">API Server</div>
+      <div class="status-row">
+        <span class="status-dot checking" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking…</span>
+      </div>
+      <div class="status-url">0.0.0.0:8000</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─────────────────────────────────────────────── -->
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>API Reference</h1>
+        <span class="topbar-badge">v1.0</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/docs" target="_blank" class="btn btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        Swagger UI
+      </a>
+      <a href="/" class="btn btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Playground
+      </a>
+    </div>
+  </header>
+
+  <div class="guide-content">
+    <div class="guide-inner">
+
+      <!-- Hero -->
+      <div class="guide-hero" id="overview">
+        <h1>MeshControl API</h1>
+        <p>A REST API that automates real browser interactions with ChatGPT using Camoufox — a stealth Playwright browser. Send any prompt, get a real ChatGPT response back as JSON.</p>
+        <div class="guide-hero-meta">
+          <span class="meta-badge"><span class="dot" style="background:#22c55e"></span> REST / HTTP</span>
+          <span class="meta-badge"><span class="dot" style="background:#6366f1"></span> JSON Responses</span>
+          <span class="meta-badge"><span class="dot" style="background:#f59e0b"></span> No Auth Required</span>
+          <span class="meta-badge"><span class="dot" style="background:#38bdf8"></span> Base URL: http://YOUR_IP:8000</span>
+        </div>
+      </div>
+
+      <!-- Authentication -->
+      <div class="guide-section" id="auth">
+        <div class="guide-section-title">Authentication</div>
+        <div class="alert alert-info">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>This API currently has <strong>no authentication</strong>. It is designed for local or trusted-network use. Do <strong>not</strong> expose port 8000 to the public internet without adding a reverse proxy + auth layer.</div>
+        </div>
+        <div class="alert alert-warn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>The ChatGPT session in the browser must be <strong>logged in</strong>. On first run, set <code>headless=False</code> in server.py, log in manually, then switch back to <code>headless=True</code>.</div>
+        </div>
+      </div>
+
+      <!-- Endpoints -->
+      <div class="guide-section" id="endpoints">
+        <div class="guide-section-title">Endpoints</div>
+
+        <!-- GET /api/status -->
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-path">/api/status</span>
+            <span class="endpoint-desc">Health check</span>
+          </div>
+          <div class="endpoint-body">
+            <div>
+              <div class="field-label">Description</div>
+              <p style="color:var(--text-secondary);font-size:13px">Returns the current health of the server and whether the Camoufox browser is ready to handle requests.</p>
+            </div>
+            <div>
+              <div class="field-label">Response 200</div>
+              <span class="response-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                200 OK
+              </span>
+              <div class="code-block">
+                <div class="code-block-header">
+                  <span class="code-lang">JSON</span>
+                  <button class="copy-btn" onclick="copyCode(this)">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+                <pre>{
+  "status": "online",
+  "browser_ready": true,
+  "chatgpt_url": "https://chatgpt.com"
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POST /api/chat -->
+        <div class="endpoint-card">
+          <div class="endpoint-header">
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-path">/api/chat</span>
+            <span class="endpoint-desc">Send a prompt to ChatGPT</span>
+          </div>
+          <div class="endpoint-body">
+            <div>
+              <div class="field-label">Request Body (application/json)</div>
+              <table class="params-table">
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="param-name">prompt</span></td>
+                    <td><span class="param-type">string</span></td>
+                    <td><span class="param-required">required</span></td>
+                    <td class="param-desc">The message to send to ChatGPT. Max 4000 chars.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="field-label">Example Request</div>
+              <div class="code-block">
+                <div class="code-block-header">
+                  <span class="code-lang">JSON</span>
+                  <button class="copy-btn" onclick="copyCode(this)">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+                <pre>{ "prompt": "Explain REST APIs in simple terms." }</pre>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">Response 200</div>
+              <span class="response-tag">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                200 OK
+              </span>
+              <div class="code-block">
+                <div class="code-block-header">
+                  <span class="code-lang">JSON</span>
+                  <button class="copy-btn" onclick="copyCode(this)">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy
+                  </button>
+                </div>
+                <pre>{
+  "response": "REST stands for Representational State Transfer…"
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Examples -->
+      <div class="guide-section" id="examples">
+        <div class="guide-section-title">Code Examples</div>
+
+        <!-- cURL -->
+        <div style="margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text-secondary)">cURL</div>
+        <div class="code-block" style="margin-bottom:20px">
+          <div class="code-block-header">
+            <span class="code-lang">bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <pre><span class="tk-comment"># Check server health</span>
+curl http://localhost:8000/api/status
+
+<span class="tk-comment"># Send a prompt</span>
+curl -X POST http://localhost:8000/api/chat \
+  -H <span class="tk-string">"Content-Type: application/json"</span> \
+  -d <span class="tk-string">'{"prompt": "Hello, what can you do?"}'</span></pre>
+        </div>
+
+        <!-- Python -->
+        <div style="margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text-secondary)">Python (requests)</div>
+        <div class="code-block" style="margin-bottom:20px">
+          <div class="code-block-header">
+            <span class="code-lang">python</span>
+            <button class="copy-btn" onclick="copyCode(this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <pre><span class="tk-keyword">import</span> requests
+
+BASE_URL <span class="tk-punct">=</span> <span class="tk-string">"http://localhost:8000"</span>
+
+<span class="tk-comment"># Check if browser is ready</span>
+status <span class="tk-punct">=</span> requests.<span class="tk-func">get</span>(f<span class="tk-string">"{BASE_URL}/api/status"</span>).<span class="tk-func">json</span>()
+<span class="tk-keyword">print</span>(status)  <span class="tk-comment"># {'status': 'online', 'browser_ready': True, ...}</span>
+
+<span class="tk-comment"># Send a prompt</span>
+res <span class="tk-punct">=</span> requests.<span class="tk-func">post</span>(
+    f<span class="tk-string">"{BASE_URL}/api/chat"</span>,
+    json<span class="tk-punct">=</span>{<span class="tk-string">"prompt"</span>: <span class="tk-string">"Explain quantum computing briefly."</span>}
+)
+data <span class="tk-punct">=</span> res.<span class="tk-func">json</span>()
+<span class="tk-keyword">print</span>(data[<span class="tk-string">"response"</span>])</pre>
+        </div>
+
+        <!-- JavaScript / fetch -->
+        <div style="margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text-secondary)">JavaScript (fetch)</div>
+        <div class="code-block" style="margin-bottom:20px">
+          <div class="code-block-header">
+            <span class="code-lang">javascript</span>
+            <button class="copy-btn" onclick="copyCode(this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <pre><span class="tk-keyword">const</span> res <span class="tk-punct">=</span> <span class="tk-keyword">await</span> <span class="tk-func">fetch</span>(<span class="tk-string">"http://localhost:8000/api/chat"</span>, {
+  method<span class="tk-punct">:</span> <span class="tk-string">"POST"</span>,
+  headers<span class="tk-punct">:</span> { <span class="tk-string">"Content-Type"</span><span class="tk-punct">:</span> <span class="tk-string">"application/json"</span> },
+  body<span class="tk-punct">:</span> <span class="tk-func">JSON.stringify</span>({ prompt<span class="tk-punct">:</span> <span class="tk-string">"Write a haiku about coding."</span> })
+});
+
+<span class="tk-keyword">const</span> data <span class="tk-punct">=</span> <span class="tk-keyword">await</span> res.<span class="tk-func">json</span>();
+console.<span class="tk-func">log</span>(data.response);</pre>
+        </div>
+
+        <!-- Node.js -->
+        <div style="margin-bottom:8px;font-size:13px;font-weight:600;color:var(--text-secondary)">Node.js (axios)</div>
+        <div class="code-block" style="margin-bottom:20px">
+          <div class="code-block-header">
+            <span class="code-lang">javascript</span>
+            <button class="copy-btn" onclick="copyCode(this)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+          <pre><span class="tk-keyword">const</span> axios <span class="tk-punct">=</span> <span class="tk-func">require</span>(<span class="tk-string">'axios'</span>);
+
+<span class="tk-keyword">const</span> { data } <span class="tk-punct">=</span> <span class="tk-keyword">await</span> axios.<span class="tk-func">post</span>(<span class="tk-string">'http://localhost:8000/api/chat'</span>, {
+  prompt<span class="tk-punct">:</span> <span class="tk-string">'Summarize the history of the internet.'</span>
+});
+
+console.<span class="tk-func">log</span>(data.response);</pre>
+        </div>
+      </div>
+
+      <!-- Error Codes -->
+      <div class="guide-section" id="errors">
+        <div class="guide-section-title">Error Codes</div>
+        <div class="endpoint-card">
+          <div class="endpoint-body" style="padding:0">
+            <table class="params-table">
+              <thead>
+                <tr>
+                  <th>HTTP Code</th>
+                  <th>Meaning</th>
+                  <th>Cause</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="response-tag" style="display:inline-flex">400</span></td>
+                  <td style="color:var(--text-secondary)">Bad Request</td>
+                  <td class="param-desc">Empty or missing <code>prompt</code> field.</td>
+                </tr>
+                <tr>
+                  <td><span class="response-tag err-tag" style="display:inline-flex">500</span></td>
+                  <td style="color:var(--text-secondary)">Internal Error</td>
+                  <td class="param-desc">Browser automation failed (ChatGPT UI changed or not logged in).</td>
+                </tr>
+                <tr>
+                  <td><span class="response-tag err-tag" style="display:inline-flex">504</span></td>
+                  <td style="color:var(--text-secondary)">Gateway Timeout</td>
+                  <td class="param-desc">ChatGPT took longer than 3 minutes to respond.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /guide-inner -->
+  </div><!-- /guide-content -->
+</main>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="/app.js"></script>
+</body>
+</html>

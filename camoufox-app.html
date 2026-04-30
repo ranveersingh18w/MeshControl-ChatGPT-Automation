@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeshControl — Camoufox Control Panel</title>
+  <meta name="description" content="Manage and monitor the Camoufox stealth browser used for ChatGPT automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span class="logo-text">MeshControl</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">App</div>
+    <a href="/" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Playground</span>
+    </a>
+    <a href="/api-guide.html" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>API Guide</span>
+    </a>
+    <a href="/camoufox-app.html" class="nav-item active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      <span>Camoufox Control</span>
+    </a>
+    <div class="nav-section-label" style="margin-top:16px">Developer</div>
+    <a href="/docs" class="nav-item" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+      <span>Swagger Docs</span>
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:auto;opacity:.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="status-panel">
+      <div class="status-label">Server Status</div>
+      <div class="status-row">
+        <span class="status-dot checking" id="statusDot"></span>
+        <span class="status-text" id="statusText">Checking…</span>
+      </div>
+      <div class="status-url">0.0.0.0:8000</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─────────────────────────────────────────────── -->
+<main class="main-content">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>Camoufox Control</h1>
+        <span class="topbar-badge">Browser</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="/" class="btn btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Playground
+      </a>
+    </div>
+  </header>
+
+  <div class="guide-content">
+    <div class="guide-inner">
+
+      <!-- Hero -->
+      <div class="guide-hero">
+        <h1>Camoufox Browser Engine</h1>
+        <p>MeshControl uses Camoufox — a stealth fork of Firefox automated via Playwright — to run a persistent ChatGPT browser session. This panel shows the current browser state and configuration.</p>
+        <div class="guide-hero-meta">
+          <span class="meta-badge"><span class="dot" style="background:#f97316"></span> Camoufox (Firefox fork)</span>
+          <span class="meta-badge"><span class="dot" style="background:#22c55e"></span> Anti-detection</span>
+          <span class="meta-badge"><span class="dot" style="background:#6366f1"></span> Persistent Profile</span>
+        </div>
+      </div>
+
+      <!-- Status Cards -->
+      <div class="guide-section">
+        <div class="guide-section-title">Live Status</div>
+        <div class="camoufox-grid">
+          <div class="info-card">
+            <div class="info-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Server Uptime
+            </div>
+            <div class="info-card-value" id="uptimeValue">--:--:--</div>
+            <div class="info-card-sub">Since server started</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Browser State
+            </div>
+            <div class="info-card-value" id="browserState">Checking…</div>
+            <div class="info-card-sub" id="browserSub">Querying server</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              Window Size
+            </div>
+            <div class="info-card-value">1280 × 720</div>
+            <div class="info-card-sub">Default browser viewport</div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Stealth Mode
+            </div>
+            <div class="info-card-value" style="color:#22c55e">Active</div>
+            <div class="info-card-sub">Anti-fingerprint enabled</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Test -->
+      <div class="guide-section">
+        <div class="guide-section-title">Quick Test</div>
+        <div class="run-panel">
+          <div class="run-panel-header">
+            <div class="run-panel-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Send a Test Prompt
+            </div>
+          </div>
+          <div class="run-panel-body">
+            <div class="field-group">
+              <label for="testPrompt">Prompt</label>
+              <input type="text" id="testPrompt" placeholder="Enter a test message for ChatGPT…" value="Say hello!" />
+            </div>
+            <div class="run-actions">
+              <button class="btn btn-primary" id="runTestBtn" onclick="runCamoufoxTest()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Run Test
+              </button>
+              <button class="btn btn-ghost" id="checkStatusBtn" onclick="checkBrowserStatus()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.92"/></svg>
+                Refresh Status
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Test Result -->
+        <div class="run-panel" id="testResultPanel" style="display:none">
+          <div class="run-panel-header">
+            <div class="run-panel-title" id="testResultTitle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Test Result
+            </div>
+            <span id="testLatency" style="font-size:12px;color:var(--text-muted);font-family:'JetBrains Mono',monospace"></span>
+          </div>
+          <div class="run-panel-body">
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-lang">Response</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <pre id="testResultPre">…</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuration Reference -->
+      <div class="guide-section">
+        <div class="guide-section-title">Configuration Reference</div>
+
+        <div class="alert alert-info" style="margin-bottom:14px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>These settings are configured in <code>server.py</code>. Restart the server after making changes.</div>
+        </div>
+
+        <div class="endpoint-card">
+          <div class="endpoint-body" style="padding:0">
+            <table class="params-table">
+              <thead>
+                <tr><th>Setting</th><th>Value</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="param-name">headless</span></td>
+                  <td><span class="param-type">True</span></td>
+                  <td class="param-desc">Run browser without visible window. Set <code>False</code> for first-time login.</td>
+                </tr>
+                <tr>
+                  <td><span class="param-name">persistent_context</span></td>
+                  <td><span class="param-type">True</span></td>
+                  <td class="param-desc">Reuse cookies &amp; session across restarts.</td>
+                </tr>
+                <tr>
+                  <td><span class="param-name">user_data_dir</span></td>
+                  <td><span class="param-type">~/camoufox_chatgpt_profile</span></td>
+                  <td class="param-desc">Directory where browser profile is stored.</td>
+                </tr>
+                <tr>
+                  <td><span class="param-name">window</span></td>
+                  <td><span class="param-type">(1280, 720)</span></td>
+                  <td class="param-desc">Default browser OS window size in pixels.</td>
+                </tr>
+                <tr>
+                  <td><span class="param-name">no_viewport</span></td>
+                  <td><span class="param-type">True</span></td>
+                  <td class="param-desc">Let page stretch to match the window dimensions.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setup Guide -->
+      <div class="guide-section">
+        <div class="guide-section-title">Initial Setup Guide</div>
+
+        <div class="endpoint-card">
+          <div class="endpoint-body">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <span style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">1</span>
+                <div>
+                  <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px">Install Dependencies</div>
+                  <div class="code-block">
+                    <div class="code-block-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button></div>
+                    <pre>pip install fastapi uvicorn camoufox[geoip] pydantic</pre>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <span style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">2</span>
+                <div>
+                  <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px">First Run — Login to ChatGPT</div>
+                  <p style="color:var(--text-secondary);font-size:13px;margin-bottom:8px">Open <code>server.py</code> and temporarily change <code>headless=True</code> to <code>headless=False</code>. Start the server, log into ChatGPT in the visible browser, then stop the server and change it back.</p>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <span style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">3</span>
+                <div>
+                  <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px">Start the Server</div>
+                  <div class="code-block">
+                    <div class="code-block-header"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button></div>
+                    <pre>python server.py</pre>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <span style="width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">4</span>
+                <div>
+                  <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px">Open the Dashboard</div>
+                  <p style="color:var(--text-secondary);font-size:13px">Visit <code>http://localhost:8000</code> in your browser. Use the Playground to test, the API Guide for docs, or this page to monitor the browser.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="/app.js"></script>
+<script>
+  // ── Camoufox-specific JS ────────────────────────────────
+  let startTime = Date.now();
+
+  function updateUptime() {
+    const elapsed = Date.now() - startTime;
+    const s = Math.floor(elapsed / 1000) % 60;
+    const m = Math.floor(elapsed / 60000) % 60;
+    const h = Math.floor(elapsed / 3600000);
+    document.getElementById('uptimeValue').textContent =
+      `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+  setInterval(updateUptime, 1000);
+  updateUptime();
+
+  async function checkBrowserStatus() {
+    const stateEl = document.getElementById('browserState');
+    const subEl   = document.getElementById('browserSub');
+    try {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+      if (data.browser_ready) {
+        stateEl.textContent = 'Connected';
+        stateEl.style.color = '#22c55e';
+        subEl.textContent = 'ChatGPT session active';
+      } else {
+        stateEl.textContent = 'Not Ready';
+        stateEl.style.color = '#f59e0b';
+        subEl.textContent = 'Browser launched but not connected';
+      }
+    } catch {
+      stateEl.textContent = 'Offline';
+      stateEl.style.color = '#ef4444';
+      subEl.textContent = 'Server unreachable';
+    }
+  }
+  checkBrowserStatus();
+  setInterval(checkBrowserStatus, 10000);
+
+  async function runCamoufoxTest() {
+    const prompt = document.getElementById('testPrompt').value.trim();
+    if (!prompt) return;
+
+    const btn   = document.getElementById('runTestBtn');
+    const panel = document.getElementById('testResultPanel');
+    const pre   = document.getElementById('testResultPre');
+    const title = document.getElementById('testResultTitle');
+    const lat   = document.getElementById('testLatency');
+
+    btn.disabled = true;
+    btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Running…`;
+    panel.style.display = 'none';
+
+    const t0 = performance.now();
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+      const data = await res.json();
+      const ms   = Math.round(performance.now() - t0);
+
+      panel.style.display = 'block';
+      lat.textContent = ms + ' ms';
+
+      if (res.ok) {
+        pre.textContent = data.response;
+        title.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Success`;
+      } else {
+        pre.textContent = data.detail || JSON.stringify(data);
+        title.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Error`;
+      }
+    } catch (err) {
+      panel.style.display = 'block';
+      pre.textContent = 'Network Error: ' + err.message;
+      title.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Failed`;
+      lat.textContent = '';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> Run Test`;
+    }
+  }
+</script>
+<style>
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</body>
+</html>
